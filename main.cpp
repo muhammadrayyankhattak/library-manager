@@ -15,6 +15,37 @@ struct Book {
 
 vector<Book> books;
 
+void searchBook() {
+    int searchId;
+
+    cout << "\nEnter Book ID to search: ";
+
+        if (!(cin >> searchId)) {
+        cout << "Invalid Book ID. Please enter a number.\n";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        return;
+    }
+        if (searchId <= 0) {
+        cout << "Book ID must be a positive number.\n";
+        return;
+        }
+    for (const Book& book : books) {
+        if (book.id == searchId) {
+            cout << "\nBook Found!\n";
+            cout << "Book ID: " << book.id << "\n";
+            cout << "Title: " << book.title << "\n";
+            cout << "Author: " << book.author << "\n";
+            cout << "Status: "
+                 << (book.available ? "Available" : "Issued") << "\n";
+            return;
+        }
+    }
+
+    cout << "\nBook not found!\n";
+}
+
+
 void addBook() {
     Book book;
 
@@ -116,7 +147,9 @@ int main() {
         cout << "\n===== LIBRARY MANAGER =====\n";
         cout << "1. Add a Book\n";
         cout << "2. Display All Books\n";
+        cout << "3. Search a Book by ID\n";
         cout << "0. Exit\n";
+        
         cout << "Enter your choice: ";
 
         if (!(cin >> choice)) {
@@ -134,10 +167,13 @@ int main() {
             case 2:
                 displayBooks();
                 break;
+            case 3:
+                searchBook();
+                break;
+
             case 4:
                 issueReturnBook();
                 break;
-
             case 0:
                 cout << "Thank you for using Library Manager!\n";
                 break;
