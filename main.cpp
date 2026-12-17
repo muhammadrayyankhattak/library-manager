@@ -60,7 +60,7 @@ int main() {
         cout << "\n===== LIBRARY MANAGER =====\n";
         cout << "1. Add a Book\n";
         cout << "2. Display All Books\n";
-        cout << "0. Exit\n";
+        cout << "0. Quit Program\n";
         cout << "Enter your choice: ";
 
         if (!(cin >> choice)) {
