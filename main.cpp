@@ -116,6 +116,7 @@ int main() {
         cout << "\n===== LIBRARY MANAGER =====\n";
         cout << "1. Add a Book\n";
         cout << "2. Display All Books\n";
+        cout << "4. Issue / Return a Book\n";
         cout << "0. Exit\n";
         cout << "Enter your choice: ";
 
@@ -133,6 +134,9 @@ int main() {
 
             case 2:
                 displayBooks();
+                break;
+            case 4:
+                issueReturnBook();
                 break;
 
             case 0:
