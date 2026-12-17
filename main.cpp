@@ -26,6 +26,10 @@ void searchBook() {
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
         return;
     }
+        if (searchId <= 0) {
+        cout << "Book ID must be a positive number.\n";
+        return;
+        }
     for (const Book& book : books) {
         if (book.id == searchId) {
             cout << "\nBook Found!\n";
