@@ -52,6 +52,17 @@ void addBook() {
     cout << "\nEnter Book ID: ";
     cin >> book.id;
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    if (book.id <= 0) {
+    cout << "Book ID must be positive.\n";
+    return;
+}
+
+for (const Book& existing : books) {
+    if (existing.id == book.id) {
+        cout << "A book with this ID already exists.\n";
+        return;
+    }
+}
 
     cout << "Enter Book Title: ";
     getline(cin, book.title);
