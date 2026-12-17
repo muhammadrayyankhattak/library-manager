@@ -1,0 +1,12 @@
+
+# Compiled executable files
+*.exe
+*.o
+*.out
+
+# Temporary files
+*.tmp
+*.log
+
+# IDE files
+.vscode/
