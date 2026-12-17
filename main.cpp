@@ -35,6 +35,62 @@ void addBook() {
     cout << "\nBook added successfully!\n";
 }
 
+void issueReturnBook() {
+    int id;
+    int action;
+
+    cout << "\nEnter Book ID: ";
+    if (!(cin >> id)) {
+        cout << "Invalid Book ID. Enter a number.\n";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        return;
+    }
+
+    if (id <= 0) {
+        cout << "Book ID must be positive.\n";
+        return;
+    }
+
+    for (Book& book : books) {
+        if (book.id == id) {
+            cout << "\n1. Issue Book\n";
+            cout << "2. Return Book\n";
+            cout << "Choose action: ";
+
+            if (!(cin >> action)) {
+                cout << "Invalid action.\n";
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                return;
+            }
+
+            if (action == 1) {
+                if (!book.available) {
+                    cout << "Book is already issued.\n";
+                } else {
+                    book.available = false;
+                    cout << "Book issued successfully!\n";
+                }
+            } else if (action == 2) {
+                if (book.available) {
+                    cout << "Book is already available.\n";
+                } else {
+                    book.available = true;
+                    cout << "Book returned successfully!\n";
+                }
+            } else {
+                cout << "Invalid action.\n";
+            }
+
+            return;
+        }
+    }
+
+    cout << "Book not found!\n";
+}
+
+
 void displayBooks() {
     cout << "\n===== Library Books =====\n";
 
@@ -60,7 +116,7 @@ int main() {
         cout << "\n===== LIBRARY MANAGER =====\n";
         cout << "1. Add a Book\n";
         cout << "2. Display All Books\n";
-        cout << "0. Quit Program\n";
+        cout << "0. Exit\n";
         cout << "Enter your choice: ";
 
         if (!(cin >> choice)) {
@@ -77,6 +133,9 @@ int main() {
 
             case 2:
                 displayBooks();
+                break;
+            case 4:
+                issueReturnBook();
                 break;
 
             case 0:
