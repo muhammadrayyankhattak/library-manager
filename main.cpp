@@ -117,7 +117,7 @@ int main() {
         cout << "1. Add a Book\n";
         cout << "2. Display All Books\n";
         cout << "4. Issue / Return a Book\n";
-        cout << "0. Exit\n";
+        cout << "0. Exit Library\n";
         cout << "Enter your choice: ";
 
         if (!(cin >> choice)) {
